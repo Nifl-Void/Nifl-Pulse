@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>NIFL-PULSE | System Monitor</title>
+    <style>
+        body { background: #050505; color: #8b949e; font-family: monospace; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .monitor { border: 1px solid #1a1a1a; padding: 20px; background: #0a0a0a; box-shadow: 0 0 20px rgba(189,155,93,0.1); }
+        .node { margin: 10px 0; display: flex; justify-content: space-between; width: 250px; }
+        .status { color: #bd9b5d; font-weight: bold; }
+        .blink { animation: blinker 1.5s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+        h2 { color: #bd9b5d; font-size: 14px; letter-spacing: 3px; text-align: center; border-bottom: 1px solid #1a1a1a; padding-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="monitor">
+        <h2>NIFL-SYSTEM-PULSE</h2>
+        <div class="node"><span>CORE-VOID:</span> <span class="status">ACTIVE</span></div>
+        <div class="node"><span>NIFL-LINK:</span> <span class="status blink">SEARCHING...</span></div>
+        <div class="node"><span>NIFL-CHRONOS:</span> <span class="status">SYNCED</span></div>
+        <div class="node" style="margin-top: 15px; font-size: 10px; color: #333;">NO DATA LEAKED // PURE FLOW</div>
+    </div>
+</body>
+</html>
