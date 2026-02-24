@@ -2,24 +2,137 @@
 <html lang="cs">
 <head>
     <meta charset="UTF-8">
-    <title>NIFL-PULSE | System Monitor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIFL-PULSE | Runic Matrix</title>
     <style>
-        body { background: #050505; color: #8b949e; font-family: monospace; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-        .monitor { border: 1px solid #1a1a1a; padding: 20px; background: #0a0a0a; box-shadow: 0 0 20px rgba(189,155,93,0.1); }
-        .node { margin: 10px 0; display: flex; justify-content: space-between; width: 250px; }
-        .status { color: #bd9b5d; font-weight: bold; }
-        .blink { animation: blinker 1.5s linear infinite; }
-        @keyframes blinker { 50% { opacity: 0; } }
-        h2 { color: #bd9b5d; font-size: 14px; letter-spacing: 3px; text-align: center; border-bottom: 1px solid #1a1a1a; padding-bottom: 10px; }
+        :root { 
+            --gold: #bd9b5d; 
+            --bg: #050505; 
+            --dim: #1a1a1a; 
+            --text: #e0e0e0; /* Světlejší text pro lepší čitelnost */
+            --glow: rgba(189,155,93,0.2);
+        }
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; 
+            background: var(--bg); overflow: hidden;
+            font-family: 'Courier New', monospace; 
+        }
+
+        #matrix {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; opacity: 0.15;
+        }
+
+        .monitor { 
+            position: relative; z-index: 10;
+            border: 1px solid var(--dim); 
+            padding: 40px; 
+            background: rgba(10, 10, 10, 0.95); 
+            box-shadow: 0 0 50px var(--glow); 
+            text-align: center;
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        h2 { color: var(--gold); font-size: 18px; letter-spacing: 6px; margin-bottom: 30px; text-transform: uppercase; }
+        
+        .node-link { 
+            text-decoration: none; 
+            color: var(--text) !important; /* Vynucená viditelná barva */
+            margin: 15px 0; 
+            display: flex; justify-content: space-between; width: 320px; 
+            font-size: 14px; padding: 12px; border: 1px solid var(--dim);
+            transition: 0.3s; background: rgba(20,20,20,0.5);
+        }
+        
+        .node-link:hover {
+            border-color: var(--gold);
+            color: #fff !important;
+            background: rgba(189,155,93,0.15);
+            transform: scale(1.02);
+        }
+
+        .node-link span:first-child {
+            color: #fff; /* Runy a názvy budou bílé */
+        }
+
+        .status { color: var(--gold); font-weight: bold; }
+        .blink { animation: blinker 2s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0.3; } }
+        
+        .footer { 
+            margin-top: 30px; font-size: 10px; color: #444; 
+            border-top: 1px solid var(--dim); padding-top: 20px; letter-spacing: 2px;
+        }
+        .rune-icon { font-size: 24px; margin-bottom: 10px; display: block; color: var(--gold); }
     </style>
 </head>
 <body>
+
+    <canvas id="matrix"></canvas>
+
     <div class="monitor">
-        <h2>NIFL-SYSTEM-PULSE</h2>
-        <div class="node"><span>CORE-VOID:</span> <span class="status">ACTIVE</span></div>
-        <div class="node"><span>NIFL-LINK:</span> <span class="status blink">SEARCHING...</span></div>
-        <div class="node"><span>NIFL-CHRONOS:</span> <span class="status">SYNCED</span></div>
-        <div class="node" style="margin-top: 15px; font-size: 10px; color: #333;">NO DATA LEAKED // PURE FLOW</div>
+        <span class="rune-icon">ᛟ</span>
+        <h2>NIFL-PULSE</h2> <a href="https://nifl-void.github.io/Nifl-Link/" class="node-link">
+            <span>[ ᚾ ] NIFL-LINK</span>
+            <span class="status blink">ACTIVE</span>
+        </a>
+        
+        <a href="https://nifl-void.github.io/Nifl-Chronos/" class="node-link">
+            <span>[ ᚴ ] NIFL-CHRONOS</span>
+            <span class="status">SYNCED</span>
+        </a>
+        
+        <a href="https://github.com/Nifl-Void" class="node-link">
+            <span>[ ᚦ ] CORE-VOID</span>
+            <span class="status">STABLE</span>
+        </a>
+        
+        <div class="footer">
+            RUNIC FLOW // NO SURVEILLANCE // 2026
+        </div>
     </div>
+
+<script>
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const runes = "ᚠᚦᚱᚷᚹᚻᚾᛁᛃᛈᛇᛉᛊᛏᛒᛖᛗᛚᛝᛟᛞ";
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+
+    const drops = [];
+    for (let i = 0; i < columns; i++) {
+        drops[i] = 1;
+    }
+
+    function drawMatrix() {
+        ctx.fillStyle = 'rgba(5, 5, 5, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#bd9b5d'; 
+        ctx.font = fontSize + 'px Courier New';
+
+        for (let i = 0; i < drops.length; i++) {
+            const text = runes[Math.floor(Math.random() * runes.length)];
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+            drops[i]++;
+        }
+    }
+
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+
+    setInterval(drawMatrix, 50);
+</script>
 </body>
 </html>
