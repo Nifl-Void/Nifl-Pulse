@@ -4,6 +4,8 @@
 
 **Nifl-Pulse** is the diagnostic heartbeat of the NIFL Architecture. It provides a visual overview of the system's operational status, ensuring that all modular "runes" are beating in harmony.
 
+**Test - Nifl-Pulse** https://nifl-void.github.io/Nifl-Pulse/
+
 ### 💓 The Diagnostic Heartbeat
 While corporate systems use monitors to spy on user activity, Nifl-Pulse only watches the health of the machine.
 
